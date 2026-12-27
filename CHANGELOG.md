@@ -6,6 +6,8 @@ All notable changes are documented here. Entries are grouped under `### Added`, 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-27
+
 ### Adopter action
 
 - **Tiers 2 and 3:** pick exactly one standard `type:` label per issue and PR during triage, assign a PR owner and use milestones for planned releases. Update conflicting local instructions and link to the [PR checklist](https://github.com/solarssk/playbook/blob/main/docs/governance.md#pr-checklist).
@@ -14,6 +16,10 @@ All notable changes are documented here. Entries are grouped under `### Added`, 
 
 - Aligned README badge guidance with the Tier 2 checklist. Release and container badges apply when those artifacts exist.
 - Added a shared PR checklist for maintainers and agents. The reusable verifier and its inputs are unchanged.
+
+### Maintenance
+
+- Updated CodeQL automation and the Node.js and Python development dependencies.
 
 ## [0.3.0] - 2026-11-05
 
