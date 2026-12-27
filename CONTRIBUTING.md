@@ -3,6 +3,8 @@
 Thanks for your interest in contributing. This document covers the practical steps for
 proposing a change to the standard.
 
+Follow the [PR checklist](docs/governance.md#pr-checklist) for each change. Maintainers handle assignment, labels and milestones during triage.
+
 ## Before you start
 
 - For anything beyond a small fix, open an issue first to discuss the approach. A change to what
@@ -55,8 +57,7 @@ Dependabot groups version updates and allows one open version-update PR per ecos
 updates remain a separate group from other Actions. Security updates use a separate limit and
 can still overlap. Update `@types/node` and the Node.js version in every workflow together;
 Dependabot ignores major version updates to the types until that coordinated change is made.
-Dependabot adds the `type: chore` label. During triage, assign the PR and select the active release
-milestone.
+Dependabot adds the `type: chore` label. During triage, assign the PR and select a milestone only if the change targets a planned release.
 
 ### Workflow-linter compatibility
 
