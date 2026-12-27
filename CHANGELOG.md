@@ -6,6 +6,10 @@ All notable changes are documented here. Entries are grouped under `### Added`, 
 
 ## [Unreleased]
 
+### Added
+
+- Optional PR Ready workflow for current labels, assignment, milestones and documentation declarations. Existing tier verification stays unchanged.
+
 ## [0.4.0] - 2026-12-27
 
 ### Adopter action

@@ -5,3 +5,6 @@ paths:
   .github/workflows/verify-tier.yml:
     ignore:
       - '^property "workflow_(sha|repository)" is not defined in object type '
+  .github/workflows/pr-ready.yml:
+    ignore:
+      - '^property "workflow_(sha|repository)" is not defined in object type '
