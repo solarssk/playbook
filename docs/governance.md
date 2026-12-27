@@ -83,8 +83,6 @@ Other workflows providing PR gates still need their own required contexts.
 
 At Tiers 2 and 3, give each issue and PR exactly one type label during triage. Choose the main purpose of the change. Use `type: bug` for a fix, including its regression test, `type: feature` for new behavior, `type: docs` for documentation alone and `type: chore` for maintenance. A topic such as `security` can accompany any type. At Tiers 0 and 1, use labels only when useful.
 
-**Label examples**
-
 | Prefix | Values | Purpose |
 |---|---|---|
 | `type:` | `bug`, `feature`, `chore`, `docs` | What kind of change |
