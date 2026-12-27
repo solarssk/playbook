@@ -399,7 +399,7 @@ function profilePrompts() {
   const config = readIfExists(".github/playbook.yml");
   if (config === null) return [];
   const line = stripYamlComments(config).trim();
-  const match = /^profiles: +\[([^\[\]\r\n]*)\]$/.exec(line);
+  const match = /^profiles: +\[([^[\]\r\n]*)\]$/.exec(line);
   if (!match) {
     console.error("Use one line in .github/playbook.yml, for example profiles: [docker, web]. Keep Tier in AGENTS.md or CLAUDE.md.");
     process.exit(1);
