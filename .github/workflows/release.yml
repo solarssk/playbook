@@ -28,6 +28,10 @@ on:
         description: Prepared tag on main (vX.Y.Z)
         required: true
         type: string
+      commit:
+        description: Optional full SHA of a previous main commit (defaults to current main)
+        required: false
+        type: string
   push:
     tags:
       - "v[0-9]+.[0-9]+.[0-9]+"
@@ -44,6 +48,7 @@ jobs:
   release:
     if: github.event_name == 'push' || github.ref == 'refs/heads/main'
     env:
+      COMMIT: ${{ inputs.commit || github.sha }}
       RELEASE_TAG: ${{ inputs.version || github.ref_name }}
     runs-on: ubuntu-latest
     permissions:
@@ -54,6 +59,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+
+      - name: Select a prepared commit from main
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          if [[ ! "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || ! git rev-list --first-parent "$GITHUB_SHA" | grep -Fx "$COMMIT" >/dev/null; then
+            echo "::error::Select a full commit SHA from the first-parent history of main."
+            exit 1
+          fi
+          git checkout --detach "$COMMIT"
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
         with:
@@ -66,8 +82,6 @@ jobs:
         run: node scripts/release-check.mjs
 
       - name: Build the source archive and checksums
-        env:
-          COMMIT: ${{ github.sha }}
         run: |
           set -euo pipefail
           archive="playbook-${RELEASE_TAG}.tar.gz"
@@ -85,7 +99,7 @@ jobs:
         run: |
           set -euo pipefail
           gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
-            -f ref="refs/tags/$RELEASE_TAG" -f sha="$GITHUB_SHA" --silent
+            -f ref="refs/tags/$RELEASE_TAG" -f sha="$COMMIT" --silent
 
       - name: Publish the GitHub Release
         env:
