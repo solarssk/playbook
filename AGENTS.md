@@ -16,6 +16,8 @@ It is **not** a checklist copied from any one existing repository. It's a tiered
 and being explicit about what's overkill for a smaller project. Treat "the most sophisticated
 repo in the org does X" as an input to a decision, never as the decision itself.
 
+For day-to-day changes here or in an adopting repository, follow the [PR checklist](docs/governance.md#pr-checklist) alongside local instructions. Use the adoption steps below only when assessing or adopting the standard.
+
 ## If you were sent here from another repository
 
 Someone pointed you at this repo because you're working on a *different* repository and were
@@ -56,6 +58,7 @@ To make step 1 discoverable without re-deriving it every time, that repository's
 ## Repository standard
 This repository follows the solarssk engineering standard: https://github.com/solarssk/playbook
 Tier: 2 (see playbook/docs/tiers.md)
+PR checklist: https://github.com/solarssk/playbook/blob/main/docs/governance.md#pr-checklist
 ```
 
 Add that block the first time you bring a repository up to standard, so the next agent doesn't

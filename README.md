@@ -16,6 +16,8 @@ playbook is a tiered engineering standard for repository security, CI, documenta
 | [Starter templates](templates/) | Create README, contribution, security, ownership, issue, and PR files |
 | [Reusable verifier](.github/workflows/verify-tier.yml) | Check the automated subset in CI and expose gaps that still need review |
 
+For a routine change, use the [PR checklist](docs/governance.md#pr-checklist). It covers tests, documentation, assignment and review on the latest commit.
+
 ## Adopt the standard
 
 Start with [how to pick a tier](docs/tiers.md#how-to-pick-a-tier), then use its additive checklist. The standard scales by risk and audience, not repository size or ambition:

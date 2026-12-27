@@ -67,7 +67,7 @@ The last column names automated coverage, not proof of compliance. Presence does
 | README badge row | | | ✓ | ✓ | `readme-badges` |
 | OpenSSF Scorecard workflow, report-only | | | if public | if public | `scorecard` |
 | A GitHub Release per version, with an "Adopter action" list | | | if others consume it | if others consume it | manual |
-| `type:` labels, and a milestone per release | | | ✓ | ✓ | manual |
+| One `type:` label, PR assignee and release milestone when applicable | | | ✓ | ✓ | manual |
 | DAST against a running instance | | | | ✓ | `dast` |
 | Coverage gate and code-quality gate | | | | ✓ | `coverage-or-quality-gate` |
 | User-facing wiki synced from the repository | | | | ✓ | manual |
@@ -118,8 +118,8 @@ Ships a container image or package others install, has actual users beyond the m
 - [ ] If other repositories consume it (a reusable workflow, an action, a template set): a GitHub Release per version, not just a tag, with notes that say what a repository already following it must change (an "Adopter action" list), a source archive with a checksums file, and a signed build provenance attestation. The Release is what adopters and Dependabot are notified by; a bare tag notifies no one. See [ci-cookbook.md](ci-cookbook.md#13-verifying-a-repo-against-this-standard-automatically).
 - [ ] A "Documentation impact" section in the PR template, checked in CI against the actual diff rather than trusted on its word. See [ci-cookbook.md](ci-cookbook.md#12-docs-as-source-of-truth-and-catching-stale-docs-at-pr-time). Cheap, doesn't need a Wiki, and catches the specific, recurring failure mode of a PR changing something a doc describes without anyone remembering to update the doc.
 - [ ] Branch protection actually enforced: required status checks that are genuinely required, not merely present as unenforced workflow files, and the list is kept current as jobs are added or renamed. Include every applicable PR gate, not report-only or scheduled-only checks. Classic protection and active Rulesets can both meet this requirement.
-- [ ] Issues and pull requests carry the standard `type:` labels, and a milestone groups the work for each release once the repository cuts versions. Start lean; see [governance.md](governance.md#labels-and-milestones).
-- [ ] A README badge row: CI status, license, latest release, and container platforms if applicable.
+- [ ] Give each issue and PR exactly one standard `type:` label during triage. Assign each PR to its owner. Group work targeting a planned release under its milestone. See the [PR checklist](governance.md#pr-checklist).
+- [ ] Include a [README badge row](readme-standard.md#badges) for CI and license. Add the latest release once published and container platforms for published images.
 - [ ] On public repositories, an OpenSSF Scorecard workflow, report-only, plus its badge once the first run has published a result. Most of what Scorecard scores is already on this list, so it is an independent check of existing items, not a new burden. See [openssf.md](openssf.md).
 
 Optional at this tier, not a checklist item: a DeepWiki index of a public repository. See [deepwiki.md](deepwiki.md) for why it is a navigation aid and never documentation.

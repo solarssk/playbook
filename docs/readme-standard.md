@@ -61,7 +61,7 @@ Nothing else is required. No badges, no table of contents, no routing table, no 
 
 1. **Title**: matches the repository name.
 2. **Description** (required): the core-principle paragraph, plus, where useful, a short explicit list of what the project deliberately does *not* do.
-3. **Badges** (optional, see [Badges](#badges)).
+3. **Badges** (required). Show CI and license. Add the latest release once published and container platforms for published images. See [Badges](#badges).
 4. **Table of contents** (required once the README exceeds ~100 lines, see [Table of contents](#table-of-contents-in-your-readme)).
 5. **Documentation links** (optional): a short list or small table pointing to `docs/*.md`, `SECURITY.md`, `CONTRIBUTING.md`, `AGENTS.md`. Link out; do not summarize their contents here beyond one clause per link. This is *not* the audience-routing table described below. It's a plain reference list for the one audience this tier serves.
 6. **Quick start / Install** (required): copy-paste-runnable, verified against the repo's actual current commands.
@@ -77,7 +77,7 @@ Nothing else is required. No badges, no table of contents, no routing table, no 
 Everything in Tier 2 applies; these are the additions, in the position they should be inserted:
 
 - **Banner / logo** (optional): above the title, only if the project already has one; do not commission one just to fill this slot.
-- **Full badge row** (optional, expands on Tier 2's badges, see [Badges](#badges)).
+- **Badges**. Keep the Tier 2 row and add the passing OpenSSF Best Practices badge. Other additions are optional. See [Badges](#badges).
 - **"Who are you" routing table** (optional, high-value *only* when justified, see [the routing table section](#the-who-are-you-routing-table)): placed immediately after the description, before any setup content.
 - **Architecture / flow diagram** (optional): a short Mermaid diagram showing the primary data or request flow earns its place when the system has more than two or three moving parts; skip it if it would just restate the description paragraph as boxes and arrows.
 - **Features table** (optional): useful once there are more features than fit comfortably in prose; a two- or three-column table (area / what it does) scans faster than paragraphs.
@@ -173,7 +173,7 @@ Run this against any README, new or existing, to self-assess against this standa
 3. Is there a License section, and is it the last section in the file?
 4. If the README is longer than ~100 lines, is there a table of contents, and does every entry link to a working anchor?
 5. Do all Quick Start / Install / Usage commands actually work against the project's current code, not a previous version of a script name, flag, or config key?
-6. If badges are present, is each one a true, current, meaningful signal (CI, license, release, platform support) rather than decoration?
+6. At Tier 2 and above, are the required badges present? Is each badge a true, current, meaningful signal (CI, license, release, platform support) rather than decoration?
 7. Is a "who are you" routing table present only if the project genuinely serves more than one distinct audience with different entry points, and absent otherwise?
 8. Does deep technical or architectural content (algorithms, design-decision narratives, full threat models) live in `docs/` or `AGENTS.md`, with only a link and a one-line summary in the README?
 9. If the repo has an `AGENTS.md`, does the README link to it for build/test/style detail instead of restating that content?

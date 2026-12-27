@@ -6,6 +6,7 @@ Configure ownership, merge gates, labels, and repository settings for the [tier 
 - [Branch protection](#branch-protection)
 - [Branch cleanup, conversation resolution, and signing](#delete_branch_on_merge-conversation-resolution-commit-signing)
 - [Labels and milestones](#labels-and-milestones)
+- [PR checklist](#pr-checklist)
 - [Tier 0 security toggles](#tier-0-security-toggles-in-full)
 
 ## CODEOWNERS
@@ -80,9 +81,9 @@ Other workflows providing PR gates still need their own required contexts.
 
 ## Labels and milestones
 
-Start lean, independent of tier. A large label taxonomy earns its complexity only once there's enough issue volume, and enough people triaging, that filtering by category actually saves time over reading the issue list directly.
+At Tiers 2 and 3, give each issue and PR exactly one type label during triage. Choose the main purpose of the change. Use `type: bug` for a fix, including its regression test, `type: feature` for new behavior, `type: docs` for documentation alone and `type: chore` for maintenance. A topic such as `security` can accompany any type. At Tiers 0 and 1, use labels only when useful.
 
-**Starter taxonomy, prefix-based so it sorts and filters cleanly:**
+**Label examples**
 
 | Prefix | Values | Purpose |
 |---|---|---|
@@ -94,7 +95,18 @@ Skip `area:` entirely for a repo small enough that "where" is obvious from the t
 
 Expand labels when regular filtering, triage, a project board, or independent maintainers need them, usually around Tier 2-3. Options include severity distinct from priority, `status:`, `good-first-issue`, and finer component labels. Add a label for a missing filter, not speculatively.
 
-**Milestones:** use them for actual release planning (grouping issues/PRs targeted at a specific version) once a repo cuts versioned releases with any regularity. A repo without a release cadence doesn't need milestones, a label or a project board covers the same need with less upkeep.
+Use one open milestone per planned release. Assign only issues and PRs targeting that version. Leave unplanned work unscheduled. A repository without versioned releases can skip milestones.
+
+## PR checklist
+
+Maintainers and agents use the same steps. At Tiers 2 and 3, maintainers handle metadata for external and automated contributions during triage. Contributors without write access can leave those fields to the maintainer.
+
+1. **Before editing**, read local instructions, confirm the target branch and check for existing issues or PRs. Keep the change focused.
+2. **Before opening**, run the relevant checks. Explain the change, how you tested it and which docs changed or why none needed updating. Link an existing issue when applicable.
+3. **On GitHub**, apply the [label and milestone rules](#labels-and-milestones). At Tiers 2 and 3, assign the PR to the person responsible for following it through. Read the actual fields back after editing.
+4. **Before handoff**, check required jobs on the latest commit and review unresolved comments. Report failures, pending results, skipped reviews and unavailable checks separately. A successful upload alone does not establish coverage or a passing quality gate.
+
+For example, a maintenance PR outside a planned release can have just `type: chore` and an assignee. A documentation fix for a planned release also needs its milestone. These are manual checks in `verify-tier` adopters unless another workflow enforces them.
 
 ## Tier 0 security toggles, in full
 
