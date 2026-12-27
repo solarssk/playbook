@@ -63,7 +63,7 @@ Dependabot adds the `type: chore` label. During triage, assign the PR and select
 
 actionlint 1.7.12 does not recognize GitHub.com's documented `job.workflow_sha` and
 `job.workflow_repository` properties. `.github/actionlint.yaml` ignores only those missing
-property diagnostics in `verify-tier.yml`. Other expression checks remain enabled.
+property diagnostics in `verify-tier.yml` and `pr-ready.yml`. Other expression checks remain enabled.
 Repository maintainers own this exception; review it by **2027-02-01** and remove it when
 actionlint supports the fields. The [GitHub announcement](https://github.blog/changelog/2026-09-03-github-actions-early-september-2026-updates/)
 is the upstream evidence. Python tests exercise the fail-closed source guard independently.

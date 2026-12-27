@@ -1,0 +1,59 @@
+name: PR Ready
+
+on:
+  workflow_call:
+    inputs:
+      require_milestone:
+        type: boolean
+        default: false
+        description: Require an open milestone even outside release branches
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review, labeled, unlabeled, assigned, unassigned, milestoned, demilestoned]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: playbook-ready-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ready:
+    name: PR Ready
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate the workflow source and event
+        env:
+          SOURCE: ${{ job.workflow_repository }}
+          REVISION: ${{ job.workflow_sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          [[ "$EVENT" == pull_request && "$SOURCE" == solarssk/playbook && "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: solarssk/playbook
+          ref: ${{ job.workflow_sha }}
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: "26"
+          package-manager-cache: false
+      - name: Check current PR fields
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          REQUIRE_MILESTONE: ${{ inputs.require_milestone || false }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" | node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            import { readiness } from "./scripts/pr-ready.mjs";
+            const pr = JSON.parse(readFileSync(0, "utf8"));
+            const errors = readiness(pr, process.env.EXPECTED_HEAD, process.env.REQUIRE_MILESTONE === "true");
+            for (const error of errors) console.error("::error::" + error);
+            if (errors.length) process.exitCode = 1;
+          '
