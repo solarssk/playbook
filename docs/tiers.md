@@ -24,6 +24,22 @@ Tier 3 is earned at flagship scale: multiple services, an install base beyond th
 
 When unsure between two tiers, undershoot. Add controls as scope grows rather than maintaining scans nobody reads.
 
+## Optional project profiles
+
+Use the tier to set the baseline. Add profiles only for the parts you ship. The verifier combines their review prompts in the order listed. A WordPress plugin with a Docker worker can use `profiles: [wordpress, docker]`. Add `mcp` if it also exposes MCP tools. A library used by the worker needs the library profile only if you publish it separately.
+
+| Profile | Review before shipping |
+|---|---|
+| `docker` | Build and start the image, check health and shutdown |
+| `home-assistant` | Run Hassfest, test setup, reload and upgrades |
+| `wordpress` | Install and upgrade the ZIP on supported WordPress and PHP versions |
+| `web` | Exercise the main browser flow, keyboard controls and errors |
+| `mcp` | Check schemas, permissions and error handling on supported transports |
+| `infrastructure` | Review secret handling and rehearse recovery |
+| `library` | Install the packaged artifact and check public API compatibility |
+
+The [configuration format](compatibility.md#project-profiles) has a single key. The prompts are manual. A missing root Dockerfile or Containerfile, or a missing Home Assistant manifest under `custom_components/*/`, adds a layout hint. An alternative layout is fine.
+
 ## At a glance
 
 Read the table with these rules:

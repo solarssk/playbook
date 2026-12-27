@@ -25,6 +25,12 @@ Before v1.0.0, minor releases may change these interfaces. They still need a CHA
 and an **Adopter action** list whenever existing adopters must change something. Never silently
 change what an already-pinned workflow executes.
 
+## Project profiles
+
+The optional `.github/playbook.yml` accepts a single line such as `profiles: [docker, mcp]`. Use a nonempty inline list of unique, unquoted [profile names](tiers.md#optional-project-profiles). Blank lines and comments are allowed. Block lists, repeated keys, unknown names and extra settings are rejected. To remove all profiles, remove the file.
+
+Keep the tier in the existing agent instructions. An explicit workflow tier still takes precedence. A second tier setting in the profile file is invalid. Invalid profile input exits with status 1 before checks or outputs. Valid profiles add manual review text only. They never change the selected tier, check IDs, permissions or assessment.
+
 ## Verification results
 
 Every result has a stable check ID. `pass` means the specific automated check succeeded,
@@ -44,7 +50,7 @@ The reusable workflow exposes:
 | `automated_checks` | `passed`, `failed` | Whether any hard automated check failed |
 | `assessment` | `partial`, `failed` | Partial evidence with no hard failure, or a hard failure |
 
-The CLI exits 1 on a hard failure or invalid tier, and 0 otherwise. Warnings and skipped
+The CLI exits 1 on a hard failure or invalid tier or profile input, and 0 otherwise. Warnings and skipped
 checks do not become hard failures. No output currently means "fully compliant". Invalid
 input can fail before outputs are written; callers must also inspect the job result.
 The Markdown table is for readers; integrations should use workflow outputs, not parse it.

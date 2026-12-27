@@ -41,6 +41,12 @@ This table is an orientation, not a replacement for the [full requirements and c
 
 Follow the [adoption workflow in AGENTS.md](AGENTS.md#if-you-were-sent-here-from-another-repository) to inspect real files and settings, apply only missing controls, and record the tier and rationale.
 
+## Optional project profiles
+
+For a Docker service with a web UI, put `profiles: [docker, web]` in `.github/playbook.yml`. For a Home Assistant integration, use `profiles: [home-assistant]`. The verifier adds a short manual review list to the job summary. Keep your existing tier declaration. Skip the file if the tier checklist is enough.
+
+[Supported profiles and examples](docs/tiers.md#optional-project-profiles)
+
 ## Verify without overstating the result
 
 Use the [verifier setup recipe](docs/ci-cookbook.md#13-verifying-a-repo-against-this-standard-automatically) to call the reusable workflow, pinned to a published release's full commit SHA. It reads the declared tier from the adopting repository's agent instructions unless an input overrides it. Dependabot proposes pin updates; release warnings point to the [release notes and adopter actions](https://github.com/solarssk/playbook/releases).

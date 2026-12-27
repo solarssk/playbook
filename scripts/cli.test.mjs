@@ -201,6 +201,52 @@ test("docs-impact checks the declaration against the diff", () => {
 
 // ---------- verify-tier ----------
 
+function profileFixture(config) {
+  const dir = fixture();
+  write(dir, "AGENTS.md", "Tier: 0\n");
+  write(dir, "LICENSE", "fixture");
+  write(dir, ".github/CODEOWNERS", "* @example");
+  write(dir, ".github/playbook.yml", config);
+  return dir;
+}
+
+test("a Docker web service composes profiles without changing tier results", () => {
+  const cwd = profileFixture("# service\r\nprofiles: [docker, web, mcp] # stack\r\n");
+  const summary = join(cwd, "summary");
+  const output = join(cwd, "outputs");
+  assert.match(run("verify-tier.mjs", { cwd }).out, /Confirm the build path/);
+  write(cwd, "Dockerfile", "FROM scratch");
+  const result = run("verify-tier.mjs", { cwd, env: { GITHUB_STEP_SUMMARY: summary, GITHUB_OUTPUT: output } });
+  assert.equal(result.code, 0);
+  assert.match(result.out, /declared: Tier 0/);
+  assert.doesNotMatch(result.out, /Confirm the build path|Hassfest/);
+  assert.match(readFileSync(summary, "utf8"), /Build the image.*browser flow.*tool schemas/s);
+  assert.equal(readFileSync(output, "utf8"), "automated_checks=passed\nassessment=partial\n");
+});
+
+test("Home Assistant layout hints are advisory and respect the explicit tier", () => {
+  const cwd = profileFixture("profiles: [home-assistant]");
+  const missing = run("verify-tier.mjs", { cwd });
+  assert.equal(missing.code, 0);
+  assert.match(missing.out, /No custom component manifest/);
+  write(cwd, "custom_components/example/manifest.json", "{}");
+  const result = run("verify-tier.mjs", { cwd, env: { INPUT_TIER: "1" } });
+  assert.match(result.out, /declared: Tier 1/);
+  assert.match(result.out, /Hassfest/);
+  assert.doesNotMatch(result.out, /No custom component manifest|Build the image/);
+  assert.equal(result.code, 1, "an opt-in profile cannot waive missing Tier 1 files");
+});
+
+test("reject ambiguous profile files without printing untrusted values", () => {
+  for (const config of ["tier: 3\nprofiles: [web]", "profiles: [web]\nprofiles: [docker]",
+    "profiles: [web, web]", "profiles: []", "profiles: [::error::unsafe]"]) {
+    const result = run("verify-tier.mjs", { cwd: profileFixture(config) });
+    assert.equal(result.code, 1);
+    assert.match(result.err, /\.github\/playbook\.yml/);
+    assert.doesNotMatch(result.err, /unsafe/);
+  }
+});
+
 test("verify-tier passes this repository at its own declared tier and writes the step summary", () => {
   const dir = fixture();
   const summary = join(dir, "summary.md");

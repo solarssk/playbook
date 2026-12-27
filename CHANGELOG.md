@@ -6,6 +6,14 @@ All notable changes are documented here. Entries are grouped under `### Added`, 
 
 ## [Unreleased]
 
+### Added
+
+- Optional project profiles add manual review prompts to the tier report. Docker and Home Assistant profiles also flag uncommon file layouts.
+
+### Adopter action
+
+- **All tiers:** no change is needed unless `.github/playbook.yml` already exists. Before updating the verifier, move unrelated settings out of that file or remove it. Only a single inline list such as `profiles: [docker, web]` is supported.
+
 ## [0.5.0] - 2026-12-27
 
 ### Added
