@@ -119,6 +119,12 @@ This is currently a single-maintainer project: the maintainer named in
 count stays at 0 until a second maintainer has write access; see
 [docs/governance.md](docs/governance.md).
 
+## Publishing a release
+
+After the release PR merges and CI passes, confirm the current main commit contains only changes intended for this version. In **Actions → Release → Run workflow**, select `main` and enter the exact prepared tag (for example, `v0.4.0`). The workflow checks the version and notes, builds and attests the archive, then creates the tag and publishes in the same run. It never moves an existing tag.
+
+Alternatively, push the prepared version tag directly. Use only one route. If publication fails after tag creation, check the tag target and release assets before recovering. A fresh manual run cannot overwrite the tag.
+
 ## Questions
 
 Open an issue.

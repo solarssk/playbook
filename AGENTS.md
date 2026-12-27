@@ -119,7 +119,7 @@ at flagship scale, not picked.
   required of adopters.
 - **A release is a tag plus a Release.** Update `CHANGELOG.md` (move `Unreleased` under the new
   version heading) and `PLAYBOOK_RELEASE` in `.github/workflows/verify-tier.yml` in the same
-  commit, merge it, then push a `vX.Y.Z` tag on that commit. Keep the playbook checkout at
+  commit, merge it, then follow [Publishing a release](CONTRIBUTING.md#publishing-a-release). Keep the playbook checkout at
   `${{ job.workflow_sha }}`, not a version tag or a caller context.
   `.github/workflows/release.yml` rejects mismatched release metadata or a changed source-ref
   contract, then publishes the CHANGELOG section. See
@@ -162,7 +162,7 @@ any one of them is updated.
 | [.github/workflows/verify-tier.yml](.github/workflows/verify-tier.yml) | A reusable workflow another repo calls to check itself against this standard automatically. See docs/ci-cookbook.md #13 |
 | [scripts/](scripts/) | `verify-tier.mjs` (the checks), `verify-lib.mjs` (its tested helpers), `release-check.mjs` (release bookkeeping), `check-pr-docs-impact.mjs`, and the Python validators CI runs. Unit tests sit beside them as `*.test.mjs` |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to propose a change to the standard, and how to run CI's checks locally |
-| [.github/workflows/release.yml](.github/workflows/release.yml) | Publishes a GitHub Release from the CHANGELOG when a `vX.Y.Z` tag is pushed; this is how adopters learn a new version exists |
+| [.github/workflows/release.yml](.github/workflows/release.yml) | Publishes a GitHub Release from the CHANGELOG from main or a pushed `vX.Y.Z` tag; this is how adopters learn a new version exists |
 
 ## Conventions for this repo's own commits and PRs
 
