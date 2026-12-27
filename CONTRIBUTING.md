@@ -123,6 +123,8 @@ count stays at 0 until a second maintainer has write access; see
 
 After the release PR merges and CI passes, identify the last green commit on main intended for this version. In **Actions → Release → Run workflow**, select `main` and enter the exact prepared tag (for example, `v0.4.0`). Leave the commit field empty to use the current main tip. If newer work has landed, enter the full 40-character SHA of the prepared merge on main. The workflow rejects side-branch commits, checks the selected revision’s version and notes, builds and attests the archive, then creates the tag and publishes in the same run. It never moves an existing tag.
 
+If creating a tag for an older commit returns HTTP 403, first confirm that neither the tag nor the release exists. Check the job permissions and repository rules. If the selected commit is no longer a branch tip, create a temporary release branch at that exact SHA and retry the failed job. Verify the tag and assets before removing the temporary branch.
+
 Alternatively, push the prepared version tag directly. Use only one route. If publication fails after tag creation, check the tag target and release assets before recovering. A fresh manual run cannot overwrite the tag.
 
 ## Questions

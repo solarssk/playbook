@@ -18,13 +18,13 @@ playbook is a tiered engineering standard for repository security, CI, documenta
 
 For a routine change, use the [PR checklist](docs/governance.md#pr-checklist). It covers tests, documentation, assignment and review on the latest commit.
 
-## PR Ready pilot
+## PR Ready
 
 [PR Ready](.github/workflows/pr-ready.yml) runs here on PR changes and reads the current PR from GitHub. Give the PR one standard type label and an assignee. Use an open milestone for planned work. The check requires one when either branch starts with `release/` or the caller sets `require_milestone`. Other release plans still need human review.
 
 Select `- [x] Docs updated` or `- [x] No doc update needed: internal tests only` with your own reason. Dependabot skips only this declaration. The separate Documentation impact job checks the diff. Maintainers can fix fields on fork and dependency PRs without pushing code.
 
-To pilot in another repository, copy the [PR event list and read permissions](.github/workflows/pr-ready.yml) into a caller workflow. Call `solarssk/playbook/.github/workflows/pr-ready.yml` at a reviewed full commit SHA with no inherited secrets. Keep the caller's concurrency group distinct. Verify the reported job name on a real PR before requiring it. The check reads metadata only and never checks out an adopting project's code.
+To enable this optional check in another repository, copy the [PR event list and read permissions](.github/workflows/pr-ready.yml) into a caller workflow. Call `solarssk/playbook/.github/workflows/pr-ready.yml` at a reviewed full commit SHA with no inherited secrets. Keep the caller's concurrency group distinct. On a test PR, confirm that a missing type fails, then add the label without pushing a commit. Check that the latest run succeeds and record the actual job name before requiring it. The check reads metadata only and never checks out an adopting project's code.
 
 ## Adopt the standard
 

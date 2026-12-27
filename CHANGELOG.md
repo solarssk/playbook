@@ -6,9 +6,17 @@ All notable changes are documented here. Entries are grouped under `### Added`, 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-27
+
 ### Added
 
 - Optional PR Ready workflow for current labels, assignment, milestones and documentation declarations. Existing tier verification stays unchanged.
+- Manual release selection for a previous commit on the first-parent history of main.
+
+### Adoption
+
+- PR Ready is opt-in. Pin the reusable workflow to the full release commit, grant read access to contents and pull requests, and use the event list in the workflow. No additional secret is needed.
+- Verify that editing the PR fields reruns the check on the same commit before making it required. Existing callers of only `verify-tier.yml` need no configuration changes.
 
 ## [0.4.0] - 2026-12-27
 
