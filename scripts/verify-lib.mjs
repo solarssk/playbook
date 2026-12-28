@@ -24,16 +24,17 @@ export function stripYamlComments(text) {
   return text.replace(/(^|\s)#.*$/gm, "$1");
 }
 
-// Every `uses: <action>@<ref>` in workflow text whose ref is not a full
-// 40-character commit SHA. Local (`./path`) and docker references carry no `@`
-// and are ignored.
+// Check references containing @. Docker images use SHA-256 digests instead of Git SHAs.
 export function findFloatingActionRefs(workflowText) {
-  const pattern = /uses:\s*([^\s@]+)@([^\s#]+)/g;
+  const pattern = /uses:\s*["']?([^\s@"']+)@([^\s#"']+)/g;
   const floating = [];
   let match;
   while ((match = pattern.exec(stripYamlComments(workflowText)))) {
     const [, action, ref] = match;
-    if (!/^[0-9a-f]{40}$/.test(ref)) floating.push(`${action}@${ref}`);
+    const pinned = action.startsWith("docker://")
+      ? /^sha256:[0-9a-f]{64}$/.test(ref)
+      : /^[0-9a-f]{40}$/.test(ref);
+    if (!pinned) floating.push(`${action}@${ref}`);
   }
   return floating;
 }

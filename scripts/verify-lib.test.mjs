@@ -84,6 +84,19 @@ test("findFloatingActionRefs ignores a `uses:` that only appears in a comment", 
   assert.deepEqual(findFloatingActionRefs(workflow), []);
 });
 
+test("Docker digests and Git action SHAs cannot substitute for each other", () => {
+  const image = "docker://rhysd/actionlint";
+  const digest = "sha256:" + "b".repeat(64);
+  const sha = "a".repeat(40);
+  for (const quote of ["", "'", '"']) {
+    assert.deepEqual(findFloatingActionRefs(`- uses: ${quote}${image}@${digest}${quote} # pinned`), []);
+  }
+  for (const invalid of [image + "@" + sha, image + "@" + digest.slice(0, -1),
+    image + "@" + digest + "0", "actions/checkout@" + digest]) {
+    assert.deepEqual(findFloatingActionRefs("uses: " + invalid), [invalid]);
+  }
+});
+
 test("findFloatingActionRefs rejects a short SHA", () => {
   assert.deepEqual(findFloatingActionRefs("      - uses: a/b@3d3c42e"), ["a/b@3d3c42e"]);
 });
