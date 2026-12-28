@@ -10,7 +10,7 @@
 // script itself lives in playbook and is checked out alongside it; the repo
 // under test is the current working directory when this runs).
 
-import { appendFileSync, existsSync, readFileSync, readdirSync } from "node:fs";
+import { appendFileSync, existsSync, globSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { detectDeclaredTier as tierFromMarkdown, encodeBranchName, escapeTableCell, findFloatingActionRefs, isNewer, isReusableOnly, parseRepoSlug, parseTier, parseVersion, rulesetStatusCheckContexts, stripYamlComments, unmatchedRequiredContexts, untrustedText } from "./verify-lib.mjs";
@@ -384,6 +384,41 @@ async function checkSettings(token) {
   checkProtection([...new Set(contexts)], complete);
 }
 
+// Optional profiles add review prompts. Only predefined text reaches the report.
+const profiles = new Map([
+  ["docker", "Build the image, start it and verify its health and shutdown."],
+  ["home-assistant", "Run Hassfest and test setup, reload and upgrade on supported HA versions."],
+  ["wordpress", "Install the plugin ZIP and test updates on supported WordPress and PHP versions."],
+  ["web", "Test the main browser flow, keyboard navigation and error states."],
+  ["mcp", "Check tool schemas, permissions and error responses on each supported transport."],
+  ["infrastructure", "Check for exposed secrets and rehearse recovery from the documented steps."],
+  ["library", "Install the published package format and test public API compatibility."],
+]);
+
+function profilePrompts() {
+  const config = readIfExists(".github/playbook.yml");
+  if (config === null) return [];
+  const line = stripYamlComments(config).trim();
+  const match = /^profiles: +\[([^[\]\r\n]*)\]$/.exec(line);
+  if (!match) {
+    console.error("Use one line in .github/playbook.yml, for example profiles: [docker, web]. Keep Tier in AGENTS.md or CLAUDE.md.");
+    process.exit(1);
+  }
+  const names = match[1].split(",").map(name => name.trim());
+  if (new Set(names).size !== names.length || names.some(name => !profiles.has(name))) {
+    console.error("Choose each profile once in .github/playbook.yml. Supported profiles: " + [...profiles.keys()].join(", "));
+    process.exit(1);
+  }
+  const prompts = names.map(name => "- **" + name + "**: " + profiles.get(name));
+  if (names.includes("docker") && !fileExists("Dockerfile", "Containerfile")) {
+    prompts.push("- No root Dockerfile or Containerfile found. Confirm the build path.");
+  }
+  if (names.includes("home-assistant") && !globSync("custom_components/*/manifest.json").length) {
+    prompts.push("- No custom component manifest found. Check the integration layout.");
+  }
+  return prompts;
+}
+
 // ---------- run, report, exit ----------
 
 const tierInput = process.env.INPUT_TIER ?? "auto";
@@ -402,6 +437,7 @@ if (declaredTier === null) {
   process.exit(1);
 }
 
+const prompts = profilePrompts();
 await checkSettings(process.env.ADMIN_TOKEN);
 await checkPlaybookVersion();
 checkTier0();
@@ -425,6 +461,7 @@ function renderTable(field) {
   for (const r of relevant) {
     lines.push(`| ${icon[r.status]} ${r.status} | ${escapeTableCell(r.label)} | ${escapeTableCell(r[field])} | ${r.id} |`);
   }
+  if (prompts.length) lines.push("", "## Manual profile review", "", ...prompts);
   return lines.join("\n");
 }
 

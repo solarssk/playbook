@@ -24,8 +24,7 @@
   - Why does it exist / what does it replace or avoid?
   Setup instructions never come before this paragraph.
 -->
-<one- to two-sentence description of what the project is and why it exists,
-in plain language a first-time reader can absorb in ten seconds>
+<Project> helps <audience> <achieve a result>. It <explain how it solves the problem>.
 
 <!--
   Optional at any tier, but cheap and useful: a short explicit list of
@@ -158,10 +157,14 @@ flowchart LR
 -->
 ## Quick start
 
+Requires <runtime and minimum version>. Run from <starting directory>.
+
 ```bash
-<actual, current, copy-paste-runnable command 1>
-<actual, current, copy-paste-runnable command 2>
+<install the released package or start the service>
+<run the smallest useful example>
 ```
+
+You should see <observable result>. For other setups, see [installation](docs/installation.md).
 
 <!--
   TIER 1+ REQUIRED (fold into Quick start above if there's little to say).
@@ -246,6 +249,11 @@ there only, so this section can't drift out of sync with it.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and
 release process.
+
+<!-- Keep only links that exist. Small tools can fold these into Usage. -->
+## Support and releases
+
+[Get help](https://github.com/<org>/<project-name>/issues) · [Release notes](https://github.com/<org>/<project-name>/releases) · [Report a vulnerability](SECURITY.md)
 
 <!--
   TIER 1+ REQUIRED. License. Always the final section in the file.

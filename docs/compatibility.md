@@ -6,6 +6,19 @@ implementation of that checklist, not a second definition of compliance.
 The interfaces described here reflect this checkout. Older published releases, including
 `v0.2.0`, do not implement every behavior below. Check the exact release a caller pins.
 
+## Adopt or upgrade
+
+1. Pick a [tier](tiers.md) and add a single `Tier: N` line in AGENTS.md (CLAUDE.md is the fallback). A new small tool can start with the [README template](../templates/README.template.md) and the minimum files for its tier.
+2. Copy the [caller](ci-cookbook.md#13-verifying-a-repo-against-this-standard-automatically). Resolve the chosen published tag to a commit and replace the placeholder with all 40 characters. A known working example for the previous release is `solarssk/playbook/.github/workflows/verify-tier.yml@272c6830503e36d889e066c1b4bf1f1fedd7c3ca` (v0.5.0, before profiles).
+3. For an upgrade, save the old SHA, read the intervening [adopter actions](../CHANGELOG.md) and check for an existing profile file before changing the pin. Leave `tier` at `auto` or pass a string from `0` to `3`. Omit `admin_token` unless administrative reads are needed. PR Ready is independent and takes an optional boolean `require_milestone` (default false).
+4. On a PR compare check IDs, outputs, skips and required job names. Record [deviations](#assessment-and-deviations). To roll back, revert the pin and associated configuration together. Rerun the same checks and confirm required names still match.
+
+## Repository drift
+
+Set the Playbook repository variables `PLAYBOOK_PUBLIC_REPOS` (1–10 comma-separated public owner/repo names) and `PLAYBOOK_PIN` (the expected full SHA). Run [Repository drift](../.github/workflows/drift.yml) manually in Actions. Set `PLAYBOOK_WEEKLY=true` only for a Monday 06:17 UTC report. Remove that variable to stop weekly reports. Never put private names in the selection.
+
+The summary compares the declared tier and literal verifier calls against the chosen pin. It shows the first `Required CI` check and the first job ending in `/ verify` on the default branch commit, among up to 100 results. Unseen can mean a different job name or a PR-only check. Confirm the [actual rules](governance.md) before acting. Dynamic YAML, explicit tier overrides and branch protection are outside this report. Unavailable data stays unknown. No target code runs and no repository is edited.
+
 ## Public interfaces and versioning
 
 The public interfaces are the tier requirements, reusable-workflow inputs and secrets,
@@ -24,6 +37,12 @@ Starting with v1.0.0:
 Before v1.0.0, minor releases may change these interfaces. They still need a CHANGELOG entry
 and an **Adopter action** list whenever existing adopters must change something. Never silently
 change what an already-pinned workflow executes.
+
+## Project profiles
+
+The optional `.github/playbook.yml` accepts a single line such as `profiles: [docker, mcp]`. Use a nonempty inline list of unique, unquoted [profile names](tiers.md#optional-project-profiles). Blank lines and comments are allowed. Block lists, repeated keys, unknown names and extra settings are rejected. To remove all profiles, remove the file.
+
+Keep the tier in the existing agent instructions. An explicit workflow tier still takes precedence. A second tier setting in the profile file is invalid. Invalid profile input exits with status 1 before checks or outputs. Valid profiles add manual review text only. They never change the selected tier, check IDs, permissions or assessment.
 
 ## Verification results
 
@@ -44,7 +63,7 @@ The reusable workflow exposes:
 | `automated_checks` | `passed`, `failed` | Whether any hard automated check failed |
 | `assessment` | `partial`, `failed` | Partial evidence with no hard failure, or a hard failure |
 
-The CLI exits 1 on a hard failure or invalid tier, and 0 otherwise. Warnings and skipped
+The CLI exits 1 on a hard failure or invalid tier or profile input, and 0 otherwise. Warnings and skipped
 checks do not become hard failures. No output currently means "fully compliant". Invalid
 input can fail before outputs are written; callers must also inspect the job result.
 The Markdown table is for readers; integrations should use workflow outputs, not parse it.

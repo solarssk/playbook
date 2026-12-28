@@ -6,6 +6,18 @@ All notable changes are documented here. Entries are grouped under `### Added`, 
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-28
+
+### Added
+
+- Optional project profiles add manual review prompts to the tier report. Docker and Home Assistant profiles also flag uncommon file layouts.
+- A read-only Actions summary compares selected public repositories with a chosen Playbook commit. Weekly reporting is opt-in.
+- The adoption guide covers upgrades, rollback and stable interfaces. The README template and PR checklist include support links and practical quality decisions.
+
+### Adopter action
+
+- **All tiers:** no change is needed unless `.github/playbook.yml` already exists. Before updating the verifier, move unrelated settings out of that file or remove it. Only a single inline list such as `profiles: [docker, web]` is supported.
+
 ## [0.5.0] - 2026-12-27
 
 ### Added

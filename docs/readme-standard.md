@@ -181,3 +181,12 @@ Run this against any README, new or existing, to self-assess against this standa
 11. Are there no broken internal links: relative paths to docs, section anchors, the `LICENSE` file?
 12. Is anything that changes over time (roadmap, what's shipped, what's next) tracked in exactly one canonical place (e.g., `CHANGELOG.md`) rather than duplicated in the README, where it will drift?
 </content>
+
+## Public repository check
+
+- Match the GitHub description to the first two sentences. Add topics a user would search for and check the social preview at thumbnail size.
+- Try the quick start from a clean directory. State prerequisites, the expected result and where to go if it fails.
+- Open the support, private security reporting and release links while signed out. Omit destinations that do not exist. Put upgrade steps in the release notes.
+- For a small tool, one example can cover installation and usage. For multiple components, show one working path and link to separate setup instructions for the others.
+
+For example, from a Playbook checkout with Node.js 26, run `node scripts/release-check.mjs`. Look for the release version followed by `is consistent`. For the complete workflow, see [compatibility](compatibility.md).

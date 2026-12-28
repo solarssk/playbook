@@ -16,6 +16,8 @@ playbook is a tiered engineering standard for repository security, CI, documenta
 | [Starter templates](templates/) | Create README, contribution, security, ownership, issue, and PR files |
 | [Reusable verifier](.github/workflows/verify-tier.yml) | Check the automated subset in CI and expose gaps that still need review |
 
+[Adopt or upgrade](docs/compatibility.md#adopt-or-upgrade) · [Compare public repositories](docs/compatibility.md#repository-drift) · [Read PR results](docs/governance.md#reading-the-latest-pr-results)
+
 For a routine change, use the [PR checklist](docs/governance.md#pr-checklist). It covers tests, documentation, assignment and review on the latest commit.
 
 ## PR Ready
@@ -40,6 +42,12 @@ Start with [how to pick a tier](docs/tiers.md#how-to-pick-a-tier), then use its 
 This table is an orientation, not a replacement for the [full requirements and conditions](docs/tiers.md#at-a-glance). Pick the lowest tier that fits; when genuinely unsure, undershoot. Tier 2 includes Tiers 0 and 1. Tier 3 is earned by operating at flagship scale, not chosen for completeness.
 
 Follow the [adoption workflow in AGENTS.md](AGENTS.md#if-you-were-sent-here-from-another-repository) to inspect real files and settings, apply only missing controls, and record the tier and rationale.
+
+## Optional project profiles
+
+For a Docker service with a web UI, put `profiles: [docker, web]` in `.github/playbook.yml`. For a Home Assistant integration, use `profiles: [home-assistant]`. The verifier adds a short manual review list to the job summary. Keep your existing tier declaration. Skip the file if the tier checklist is enough.
+
+[Supported profiles and examples](docs/tiers.md#optional-project-profiles)
 
 ## Verify without overstating the result
 
