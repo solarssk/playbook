@@ -17,7 +17,7 @@ The interfaces described here reflect this checkout. Older published releases, i
 
 Set the Playbook repository variables `PLAYBOOK_PUBLIC_REPOS` (1–10 comma-separated public owner/repo names) and `PLAYBOOK_PIN` (the expected full SHA). Run [Repository drift](../.github/workflows/drift.yml) manually in Actions. Set `PLAYBOOK_WEEKLY=true` only for a Monday 06:17 UTC report. Remove that variable to stop weekly reports. Never put private names in the selection.
 
-The summary compares the declared tier and literal verifier calls against the chosen pin. It shows the first matching `Required CI` and ` / verify` check on the default branch commit, among up to 100 results. Unseen can mean a different job name or a PR-only check. Confirm the [actual rules](governance.md) before acting. Dynamic YAML, explicit tier overrides and branch protection are outside this report. Unavailable data stays unknown. No target code runs and no repository is edited.
+The summary compares the declared tier and literal verifier calls against the chosen pin. It shows the first `Required CI` check and the first job ending in `/ verify` on the default branch commit, among up to 100 results. Unseen can mean a different job name or a PR-only check. Confirm the [actual rules](governance.md) before acting. Dynamic YAML, explicit tier overrides and branch protection are outside this report. Unavailable data stays unknown. No target code runs and no repository is edited.
 
 ## Public interfaces and versioning
 

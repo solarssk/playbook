@@ -3,7 +3,7 @@ import { detectDeclaredTier, parseRepoSlug, stripYamlComments } from "./verify-l
 const docs = "https://github.com/solarssk/playbook/blob/main/docs";
 
 function pinStatus(workflows, expected) {
-  const pattern = /^\s*uses:\s*["']?solarssk\/playbook\/\.github\/workflows\/verify-tier\.yml@([^\s"']+)/gim;
+  const pattern = /^[ \t]*uses:[ \t]*["']?solarssk\/playbook\/\.github\/workflows\/verify-tier\.yml@([^\s"']+)/gim;
   const refs = new Set(Array.from(stripYamlComments(workflows).matchAll(pattern), m => m[1]));
   if (!refs.size) return "caller missing";
   if (refs.size > 1) return "conflicting pins";
