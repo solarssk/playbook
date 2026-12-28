@@ -6,6 +6,12 @@ All notable changes are documented here. Entries are grouped under `### Added`, 
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-28
+
+### Fixed
+
+- Recognize full SHA-256 digests in Docker action references. GitHub actions still require a full Git commit SHA. Existing callers can update their verifier pin without changing the image.
+
 ## [1.0.0] - 2026-12-28
 
 ### Added
