@@ -106,6 +106,23 @@ Maintainers and agents use the same steps. At Tiers 2 and 3, maintainers handle 
 
 For example, a maintenance PR outside a planned release can have just `type: chore` and an assignee. A documentation fix for a planned release also needs its milestone. These are manual checks in `verify-tier` adopters unless another workflow enforces them.
 
+### Reading the latest PR results
+
+Start with the PR head SHA. Match each report to that revision (or the current test merge for that head and base). Use the latest attempt. Check the actual branch rules for required jobs and required conversations. Record any stricter release policy in the project's contributor guide, for example `Codecov patch 100%, Sonar new issues 0`. Keep that policy local.
+
+Use these cases to test the decision before adopting a gate. Change one signal on an otherwise green PR.
+
+| Evidence | Decision |
+|---|---|
+| Green on the previous SHA, required run pending or absent on the new one | Wait for current evidence. |
+| Codecov patch 98%, configured minimum 95% | Passes 95%. Hold if this project requires 100%. Check uncovered changed lines. No coverable changes means N/A after checking the diff. |
+| Sonar gate passed, one new issue | Report the issue. Hold under a zero-new-issues policy. Inspect hotspots separately. |
+| Optional AI review skipped or provider unavailable | Show skipped or unavailable. Continue with manual review if allowed. A required result still needs evidence. |
+| Review bot skipped but an earlier thread remains unresolved | Inspect the thread and address it. Hold if resolution is required. |
+| Source scan passed, release image has a blocking finding | Hold the affected image digest and platform. Fix or document a scoped exception, then rescan the artifact. |
+
+For a quick regression check, push another commit and confirm the earlier results no longer establish readiness. A provider upload alone proves only delivery.
+
 ## Tier 0 security toggles, in full
 
 [tiers.md's Tier 0 checklist](tiers.md#tier-0-every-repository) already lists Dependabot security updates as a zero-cost settings toggle that applies to every repository. The full set of pure repo-settings security toggles worth flipping at Tier 0, no code, no workflow file, no ongoing maintenance beyond the one-time change:

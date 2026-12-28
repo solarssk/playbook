@@ -6,6 +6,19 @@ implementation of that checklist, not a second definition of compliance.
 The interfaces described here reflect this checkout. Older published releases, including
 `v0.2.0`, do not implement every behavior below. Check the exact release a caller pins.
 
+## Adopt or upgrade
+
+1. Pick a [tier](tiers.md) and add a single `Tier: N` line in AGENTS.md (CLAUDE.md is the fallback). A new small tool can start with the [README template](../templates/README.template.md) and the minimum files for its tier.
+2. Copy the [caller](ci-cookbook.md#13-verifying-a-repo-against-this-standard-automatically). Resolve the chosen published tag to a commit and replace the placeholder with all 40 characters. A known working example for the previous release is `solarssk/playbook/.github/workflows/verify-tier.yml@272c6830503e36d889e066c1b4bf1f1fedd7c3ca` (v0.5.0, before profiles).
+3. For an upgrade, save the old SHA, read the intervening [adopter actions](../CHANGELOG.md) and check for an existing profile file before changing the pin. Leave `tier` at `auto` or pass a string from `0` to `3`. Omit `admin_token` unless administrative reads are needed. PR Ready is independent and takes an optional boolean `require_milestone` (default false).
+4. On a PR compare check IDs, outputs, skips and required job names. Record [deviations](#assessment-and-deviations). To roll back, revert the pin and associated configuration together. Rerun the same checks and confirm required names still match.
+
+## Repository drift
+
+Set the Playbook repository variables `PLAYBOOK_PUBLIC_REPOS` (1–10 comma-separated public owner/repo names) and `PLAYBOOK_PIN` (the expected full SHA). Run [Repository drift](../.github/workflows/drift.yml) manually in Actions. Set `PLAYBOOK_WEEKLY=true` only for a Monday 06:17 UTC report. Remove that variable to stop weekly reports. Never put private names in the selection.
+
+The summary compares the declared tier and literal verifier calls against the chosen pin. It shows the first matching `Required CI` and ` / verify` check on the default branch commit, among up to 100 results. Unseen can mean a different job name or a PR-only check. Confirm the [actual rules](governance.md) before acting. Dynamic YAML, explicit tier overrides and branch protection are outside this report. Unavailable data stays unknown. No target code runs and no repository is edited.
+
 ## Public interfaces and versioning
 
 The public interfaces are the tier requirements, reusable-workflow inputs and secrets,
