@@ -599,9 +599,9 @@ pyyaml==6.0.5 \
     --hash=sha256:f7e4db8e8cc1b38cdbf6cc86f0908b3c274fa72c069ddd883eccd85161d79cc2 \
     --hash=sha256:ffdb7956c5bca882b520fa9c5a1e48393211028b32bd2220b10f26d001d7ae03
     # via -r requirements.in
-types-pyyaml==6.0.12.20261217 \
-    --hash=sha256:046572601c2bbc19561b8dbc9f9c1fdc3e8c560230f9b36f10c1dcc00e50731d \
-    --hash=sha256:34474947c7dde601b2afef65857add97b9abd5a3f22b84b57202aa5449db892f
+types-pyyaml==6.0.12.20261223 \
+    --hash=sha256:44e1b677c9ef8ef5aec744fcba218e7dc44e3d950ada971fdcbe447f617b46be \
+    --hash=sha256:f5aaa733554cdeaa0095d8a4681ac931c11b5966a0f97341f99c94e4a6f4e640
     # via -r requirements.in
 typing-extensions==4.16.0 \
     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
